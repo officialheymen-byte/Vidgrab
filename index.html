@@ -1,1 +1,112 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidGrab - Free Video Downloader</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f6fc;
+ color:#20243a;
+}
+header{
+ background:#fff;
+ padding:20px;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+ color:#6546e8;
+}
+.hero{
+ text-align:center;
+ padding:65px 18px 35px;
+}
+h1{font-size:34px;margin-bottom:12px}
+.hero p{color:#70758a;line-height:1.6}
+.panel{
+ background:white;
+ max-width:620px;
+ margin:20px auto;
+ padding:25px;
+ border-radius:16px;
+ box-shadow:0 5px 25px #0000000c;
+}
+input{
+ width:100%;
+ padding:16px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:16px;
+ background:#6546e8;
+ color:white;
+ border:0;
+ border-radius:9px;
+ font-size:16px;
+ margin-top:12px;
+ cursor:pointer;
+}
+#message{margin-top:15px;color:#555}
+.info{
+ text-align:center;
+ padding:25px;
+ line-height:1.8;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#777;
+}
+</style>
+</head>
+<body>
+
+<header>VIDGRAB</header>
+
+<section class="hero">
+<h1>Online Video Downloader</h1>
+<p>Download videos you own or have permission to download.</p>
+</section>
+
+<div class="panel">
+<input id="videoUrl" type="url"
+placeholder="Paste your permitted video URL here">
+<button onclick="checkVideo()">Continue</button>
+<div id="message"></div>
+</div>
+
+<section class="info">
+<h2>Fast & Simple</h2>
+<p>Easy to use · Mobile friendly · Free</p>
+<p>Only download content you own or are authorized to use.</p>
+</section>
+
+<footer>
+© 2026 VidGrab | About | Privacy Policy | Contact
+</footer>
+
+<script>
+function checkVideo(){
+ const url=document.getElementById("videoUrl").value.trim();
+ const message=document.getElementById("message");
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+   throw new Error();
+  }
+  message.textContent="Link accepted. A supported download source is required to retrieve the video.";
+ }catch(e){
+  message.textContent="Please enter a valid video URL.";
+ }
+}
+</script>
+
+</body>
+</html>
