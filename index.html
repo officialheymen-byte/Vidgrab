@@ -3,79 +3,64 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VidGrab - Video Downloader</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f4f5fb;
- color:#20243a;
-}
-header{
- background:white;
- padding:22px;
- text-align:center;
- font-size:27px;
- font-weight:bold;
- color:#6546e8;
-}
-.hero{text-align:center;padding:55px 18px 25px}
-h1{font-size:32px}
-.hero p{color:#777;line-height:1.6}
-.panel{
- max-width:600px;
- margin:20px auto;
- padding:25px;
- background:white;
- border-radius:16px;
- box-shadow:0 5px 25px #0001;
-}
-input{
- width:100%;
- padding:16px;
- border:1px solid #ddd;
- border-radius:9px;
- font-size:15px;
-}
-button,.download{
- display:block;
- width:100%;
- padding:15px;
- margin-top:12px;
- border:0;
- border-radius:9px;
- background:#6546e8;
- color:white;
- font-size:16px;
- text-align:center;
- text-decoration:none;
- cursor:pointer;
-}
-video{
- width:100%;
- margin-top:20px;
- border-radius:10px;
- background:#111;
-}
+body{margin:0;font-family:Arial;background:#101323;color:white}
+header{padding:20px 7%;display:flex;justify-content:space-between;
+align-items:center;background:#171b30}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.tag{color:#bbb;font-size:13px}
+.hero{text-align:center;padding:65px 18px 30px}
+.hero h1{font-size:36px;margin:0 0 15px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#b5b8ca;line-height:1.6}
+.panel{background:#1c2138;max-width:650px;margin:20px auto;
+padding:25px;border-radius:18px;border:1px solid #343a59}
+input{width:100%;padding:17px;border-radius:10px;
+border:1px solid #454b68;background:#101323;color:white;
+font-size:15px}
+button{width:100%;padding:16px;border:0;border-radius:10px;
+background:#7955ed;color:white;font-size:16px;
+font-weight:bold;margin-top:13px;cursor:pointer}
+button:hover{background:#6842df}
+video{width:100%;margin-top:20px;border-radius:12px;
+background:#000}
 #result{display:none}
-#message{margin-top:15px;color:#555}
-footer{text-align:center;padding:25px;color:#777}
+.download{display:block;text-align:center;background:#16a879;
+padding:16px;border-radius:10px;color:white;
+text-decoration:none;margin-top:13px}
+#message{color:#c4b5fd;margin-top:15px;text-align:center}
+.features{max-width:850px;margin:40px auto;padding:15px;
+display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:#1c2138;padding:22px;border-radius:13px;
+text-align:center}
+.feature p{color:#aaa;font-size:13px}
+footer{text-align:center;padding:30px;color:#999;font-size:13px}
+@media(max-width:600px){
+.hero h1{font-size:29px}
+.features{grid-template-columns:1fr}
+.panel{margin:15px}
+}
 </style>
 </head>
 <body>
 
-<header>VIDGRAB</header>
+<header>
+<div class="logo">VIDGRAB.</div>
+<div class="tag">Simple • Fast • Free</div>
+</header>
 
 <section class="hero">
-<h1>Online Video Downloader</h1>
+<h1>Video <span>Downloader</span></h1>
 <p>Preview and download videos you own or have permission to download.</p>
 </section>
 
 <div class="panel">
+<h3>Paste your video URL</h3>
 <input id="videoUrl" type="url"
-placeholder="Paste direct MP4 video URL">
+placeholder="https://example.com/video.mp4">
 
 <button onclick="previewVideo()">Preview Video</button>
 
@@ -83,14 +68,34 @@ placeholder="Paste direct MP4 video URL">
 
 <div id="result">
 <video id="player" controls playsinline></video>
-<a id="download" class="download" download="vidgrab-video.mp4">
+<a id="download" class="download"
+target="_blank" rel="noopener">
 Download MP4
 </a>
 </div>
 </div>
 
+<section class="features">
+<div class="feature">
+<h2>▶</h2>
+<b>Video Preview</b>
+<p>Preview compatible video links.</p>
+</div>
+<div class="feature">
+<h2>↓</h2>
+<b>MP4 Download</b>
+<p>Download permitted video files.</p>
+</div>
+<div class="feature">
+<h2>📱</h2>
+<b>Mobile Friendly</b>
+<p>Designed for mobile devices.</p>
+</div>
+</section>
+
 <footer>
-© 2026 VidGrab | Privacy | Contact
+© 2026 VidGrab. All rights reserved.<br><br>
+Download only content you own or are authorized to use.
 </footer>
 
 <script>
@@ -103,39 +108,33 @@ function previewVideo(){
 
  result.style.display="none";
  player.pause();
+ msg.textContent="";
 
  try{
   const parsed=new URL(url);
-
-  if(!["http:","https:"].includes(parsed.protocol)){
-   throw new Error();
-  }
-
-  if(!parsed.pathname.toLowerCase().endsWith(".mp4")){
-   msg.textContent="Please enter a direct MP4 video link.";
-   return;
+  if(!["http:","https:"].includes(parsed.protocol) ||
+     !parsed.pathname.toLowerCase().endsWith(".mp4")){
+    throw new Error();
   }
 
   player.src=parsed.href;
   download.href=parsed.href;
+  download.download="vidgrab-video.mp4";
   result.style.display="block";
-  msg.textContent="Video link accepted. Preview loading...";
+  msg.textContent="Loading video preview...";
   player.load();
 
   player.onloadedmetadata=()=>{
-   msg.textContent="Video ready. Download only if you have permission.";
+   msg.textContent="Video ready!";
   };
-
   player.onerror=()=>{
-   msg.textContent="Video could not be loaded. Check the link and source permissions.";
+   msg.textContent="Unable to preview this video. Check the link.";
    result.style.display="none";
   };
-
  }catch(e){
-  msg.textContent="Please enter a valid video URL.";
+  msg.textContent="Please enter a valid direct MP4 link.";
  }
 }
 </script>
-
 </body>
 </html>
