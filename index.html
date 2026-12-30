@@ -7,98 +7,167 @@
 <title>VidGrab - Video Downloader</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#101323;color:white}
-header{padding:20px 7%;display:flex;justify-content:space-between;
-align-items:center;background:#171b30}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-.tag{color:#bbb;font-size:13px}
-.hero{text-align:center;padding:65px 18px 30px}
-.hero h1{font-size:36px;margin:0 0 15px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101323;
+ color:white;
+}
+header{
+ padding:20px;
+ background:#171b30;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:26px;font-weight:bold;color:#a78bfa}
+.tag{color:#aaa;font-size:12px}
+.hero{text-align:center;padding:55px 18px 25px}
+.hero h1{font-size:35px}
 .hero h1 span{color:#a78bfa}
-.hero p{color:#b5b8ca;line-height:1.6}
-.panel{background:#1c2138;max-width:650px;margin:20px auto;
-padding:25px;border-radius:18px;border:1px solid #343a59}
-input{width:100%;padding:17px;border-radius:10px;
-border:1px solid #454b68;background:#101323;color:white;
-font-size:15px}
-button{width:100%;padding:16px;border:0;border-radius:10px;
-background:#7955ed;color:white;font-size:16px;
-font-weight:bold;margin-top:13px;cursor:pointer}
-button:hover{background:#6842df}
-video{width:100%;margin-top:20px;border-radius:12px;
-background:#000}
+.hero p{color:#aaa;line-height:1.6}
+.panel{
+ max-width:650px;
+ margin:20px auto;
+ padding:25px;
+ background:#1c2138;
+ border-radius:17px;
+ border:1px solid #343a59;
+}
+input{
+ width:100%;
+ padding:16px;
+ border-radius:10px;
+ border:1px solid #454b68;
+ background:#101323;
+ color:white;
+ font-size:15px;
+}
+button,.download{
+ display:block;
+ width:100%;
+ padding:15px;
+ margin-top:13px;
+ border:0;
+ border-radius:10px;
+ background:#7955ed;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ text-align:center;
+ text-decoration:none;
+ cursor:pointer;
+}
+.download{background:#16a879}
+button:disabled{opacity:.6}
+video{
+ width:100%;
+ margin-top:20px;
+ border-radius:12px;
+ background:#000;
+}
 #result{display:none}
-.download{display:block;text-align:center;background:#16a879;
-padding:16px;border-radius:10px;color:white;
-text-decoration:none;margin-top:13px}
-#message{color:#c4b5fd;margin-top:15px;text-align:center}
-.features{max-width:850px;margin:40px auto;padding:15px;
-display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{background:#1c2138;padding:22px;border-radius:13px;
-text-align:center}
+#message{color:#c4b5fd;text-align:center;margin-top:15px}
+.history-item{
+ padding:13px 0;
+ border-bottom:1px solid #343a59;
+ overflow-wrap:anywhere;
+}
+.history-item small{color:#aaa}
+.features{
+ max-width:850px;
+ margin:35px auto;
+ padding:15px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.feature{
+ background:#1c2138;
+ padding:22px;
+ border-radius:13px;
+ text-align:center;
+}
 .feature p{color:#aaa;font-size:13px}
-footer{text-align:center;padding:30px;color:#999;font-size:13px}
+footer{
+ text-align:center;
+ padding:30px;
+ color:#999;
+ font-size:13px;
+}
 @media(max-width:600px){
-.hero h1{font-size:29px}
-.features{grid-template-columns:1fr}
-.panel{margin:15px}
+ .hero h1{font-size:29px}
+ .features{grid-template-columns:1fr}
+ .panel{margin:15px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">VIDGRAB.</div>
-<div class="tag">Simple • Fast • Free</div>
+ <div class="logo">VIDGRAB.</div>
+ <div class="tag">Simple • Fast • Free</div>
 </header>
 
 <section class="hero">
-<h1>Video <span>Downloader</span></h1>
-<p>Preview and download videos you own or have permission to download.</p>
+ <h1>Video <span>Downloader</span></h1>
+ <p>Preview and download videos you own<br>
+ or have permission to download.</p>
 </section>
 
 <div class="panel">
-<h3>Paste your video URL</h3>
-<input id="videoUrl" type="url"
-placeholder="https://example.com/video.mp4">
+ <h3>Paste Your Video URL</h3>
+ <input id="videoUrl" type="url"
+ placeholder="https://example.com/video.mp4">
 
-<button onclick="previewVideo()">Preview Video</button>
+ <button onclick="previewVideo()">Preview Video</button>
 
-<div id="message"></div>
+ <div id="message"></div>
 
-<div id="result">
-<video id="player" controls playsinline></video>
-<a id="download" class="download"
-target="_blank" rel="noopener">
-Download MP4
-</a>
+ <div id="result">
+  <video id="player" controls playsinline></video>
+  <a id="download" class="download"
+  target="_blank" rel="noopener">
+  Download MP4
+  </a>
+ </div>
 </div>
+
+<div class="panel">
+ <h3>Recent Downloads</h3>
+ <div id="history">
+  <p style="color:#aaa">No downloads yet.</p>
+ </div>
+ <button onclick="clearHistory()"
+ style="background:#393e59">Clear History</button>
 </div>
 
 <section class="features">
-<div class="feature">
-<h2>▶</h2>
-<b>Video Preview</b>
-<p>Preview compatible video links.</p>
-</div>
-<div class="feature">
-<h2>↓</h2>
-<b>MP4 Download</b>
-<p>Download permitted video files.</p>
-</div>
-<div class="feature">
-<h2>📱</h2>
-<b>Mobile Friendly</b>
-<p>Designed for mobile devices.</p>
-</div>
+ <div class="feature">
+  <h2>▶</h2>
+  <b>Video Preview</b>
+  <p>Preview compatible video links.</p>
+ </div>
+ <div class="feature">
+  <h2>↓</h2>
+  <b>MP4 Download</b>
+  <p>Download permitted video files.</p>
+ </div>
+ <div class="feature">
+  <h2>📱</h2>
+  <b>Mobile Friendly</b>
+  <p>Designed for mobile devices.</p>
+ </div>
 </section>
 
 <footer>
-© 2026 VidGrab. All rights reserved.<br><br>
-Download only content you own or are authorized to use.
+ © 2026 VidGrab. All rights reserved.<br><br>
+ Download only content you own or are authorized to use.
 </footer>
 
 <script>
+let historyList=[];
+
 function previewVideo(){
  const url=document.getElementById("videoUrl").value.trim();
  const msg=document.getElementById("message");
@@ -108,33 +177,90 @@ function previewVideo(){
 
  result.style.display="none";
  player.pause();
+ player.removeAttribute("src");
  msg.textContent="";
 
  try{
   const parsed=new URL(url);
+
   if(!["http:","https:"].includes(parsed.protocol) ||
      !parsed.pathname.toLowerCase().endsWith(".mp4")){
-    throw new Error();
+   throw new Error();
   }
 
   player.src=parsed.href;
   download.href=parsed.href;
   download.download="vidgrab-video.mp4";
+
   result.style.display="block";
-  msg.textContent="Loading video preview...";
+  msg.textContent="Loading video...";
+
   player.load();
 
   player.onloadedmetadata=()=>{
-   msg.textContent="Video ready!";
+   msg.textContent="Video ready! You can preview it now.";
   };
+
   player.onerror=()=>{
-   msg.textContent="Unable to preview this video. Check the link.";
+   msg.textContent="Unable to play this video. Check the link.";
    result.style.display="none";
   };
+
  }catch(e){
   msg.textContent="Please enter a valid direct MP4 link.";
  }
 }
+
+document.getElementById("download").addEventListener("click",function(){
+ const url=document.getElementById("videoUrl").value.trim();
+
+ if(!url)return;
+
+ historyList.unshift({
+  name:url.split("/").pop().split("?")[0],
+  date:new Date().toLocaleString()
+ });
+
+ historyList=historyList.slice(0,10);
+ localStorage.setItem("vidgrabHistory",JSON.stringify(historyList));
+ showHistory();
+ document.getElementById("message").textContent=
+ "Download link opened. Check your browser downloads.";
+});
+
+function showHistory(){
+ const box=document.getElementById("history");
+
+ if(historyList.length===0){
+  box.innerHTML='<p style="color:#aaa">No downloads yet.</p>';
+  return;
+ }
+
+ box.innerHTML=historyList.map(item=>
+  '<div class="history-item"><b></b><br><small></small></div>'
+ ).join("");
+
+ const items=box.querySelectorAll(".history-item");
+
+ historyList.forEach((item,i)=>{
+  items[i].querySelector("b").textContent=item.name;
+  items[i].querySelector("small").textContent=item.date;
+ });
+}
+
+function clearHistory(){
+ historyList=[];
+ localStorage.removeItem("vidgrabHistory");
+ showHistory();
+}
+
+try{
+ historyList=JSON.parse(localStorage.getItem("vidgrabHistory")||"[]");
+ if(!Array.isArray(historyList))historyList=[];
+}catch(e){historyList=[]}
+
+showHistory();
 </script>
+
 </body>
 </html>
